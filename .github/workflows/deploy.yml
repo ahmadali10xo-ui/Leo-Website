@@ -1,4 +1,3 @@
-
 name: Deploy Leo Website
 
 on:
@@ -17,10 +16,11 @@ concurrency:
 
 jobs:
   build:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: leo-desktop-pet-website
 
     steps:
       - name: Checkout
@@ -30,7 +30,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -41,7 +40,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: leo-desktop-pet-website/dist
 
       - name: Deploy
         id: deployment
