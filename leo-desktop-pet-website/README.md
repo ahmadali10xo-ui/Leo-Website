@@ -49,6 +49,6 @@ src/
   data/site.ts         links, version, downloads, feature text
   components/          Icons.tsx, LeoHero.tsx
   assets/leo/          drop your Leo images here
-public/favicon.svg
+public/favicon.png
 index.html             title, description, social metadata
 ```

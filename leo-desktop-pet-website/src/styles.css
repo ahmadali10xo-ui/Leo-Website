@@ -55,6 +55,36 @@ a { color: inherit; }
 .hero-visual { position: relative; display: grid; place-items: center; animation: arrive .9s ease-out both; }
 .hero-glow { position: absolute; width: min(92%, 440px); aspect-ratio: 1; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 22px rgba(243, 234, 219, .5); }
 .leo, .hero-img { position: relative; width: min(100%, 420px); height: auto; }
+
+/* Photo of Leo (transparent background) framed by the glow: below his eyes the
+   photo is clipped cleanly to the circle, above it his head and ears pop out
+   over the edge. --cx/--cy/--r place that circle on the photo (fractions of
+   its width); --k enlarges Leo without changing the layout size. */
+.hero-visual:has(.hero-img) {
+  --leo-size: min(88%, 420px);
+  --cx: .49; --cy: .55; --r: .44; --k: 1.1;
+}
+.hero-visual:has(.hero-img) .hero-glow {
+  width: calc(var(--leo-size) * 2 * var(--r) * var(--k));
+  background: radial-gradient(circle at 50% 38%, #fcf8f1 0%, #f7efe2 45%, var(--cream) 80%);
+}
+.hero-img {
+  width: var(--leo-size, min(100%, 420px));
+  --leo-top: linear-gradient(#000, #000);
+  --leo-circle: radial-gradient(ellipse calc(var(--r) * 100%) calc(var(--r) * 100%)
+    at calc(var(--cx) * 100%) calc(var(--cy) * 100%), #000 99.3%, transparent 100%);
+  -webkit-mask-image: var(--leo-top), var(--leo-circle);
+  mask-image: var(--leo-top), var(--leo-circle);
+  -webkit-mask-size: 100% calc(var(--cy) * 100%), 100% 100%;
+  mask-size: 100% calc(var(--cy) * 100%), 100% 100%;
+  -webkit-mask-position: top, center;
+  mask-position: top, center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  /* move the circle's centre onto the glow's centre, then enlarge around it */
+  transform: translate(calc(var(--k) * (.5 - var(--cx)) * 100%), calc(var(--k) * (.5 - var(--cy)) * 100%)) scale(var(--k));
+  filter: drop-shadow(0 10px 16px rgba(122, 92, 58, .14));
+}
 .leo-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
 .leo-eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
 
@@ -98,6 +128,7 @@ a { color: inherit; }
   .actions { justify-content: center; }
   .hero-visual { order: -1; }
   .leo, .hero-img { width: min(80%, 320px); }
+  .hero-visual:has(.hero-img) { --leo-size: min(80%, 320px); }
   .hero-glow { width: min(80%, 340px); }
   .band, .about { padding: 3.5rem 0; }
 }
